@@ -303,6 +303,48 @@ button{font-family:inherit; border:0; background:none; cursor:pointer; color:inh
 .coupon span{font-size:11.5px; color:#B08948; font-weight:800; letter-spacing:1px}
 .sheet > .btn-solid{margin-top:4px; width:100%; flex:none}
 
+/* ============ 我的课程 ============ */
+.citem{
+  display:flex; align-items:center; gap:12px; background:#fff; border-radius:22px; padding:12px;
+  margin-bottom:10px; box-shadow:0 4px 0 rgba(233,209,196,.5); width:100%; text-align:left; transition:.12s;
+}
+.citem:active{transform:translateY(3px); box-shadow:0 1px 0 rgba(233,209,196,.5)}
+.citem .cemoji{width:48px; height:48px; border-radius:16px; display:grid; place-items:center; font-size:25px; flex:none; background:var(--pink-ll)}
+.citem .cbody{flex:1; min-width:0}
+.citem .cbody b{font-size:14.5px; display:block}
+.citem .cbody span{display:block; font-size:11px; color:var(--muted); font-weight:700; margin-top:2px}
+.citem .prog{height:7px; border-radius:6px; background:#F5E9E2; overflow:hidden; margin-top:8px}
+.citem .prog i{display:block; height:100%; border-radius:6px; background:linear-gradient(90deg,#FFC94A,#FF6F91)}
+.citem .cstate{font-size:11px; font-weight:800; color:var(--muted); background:#F7EFEA; padding:5px 9px; border-radius:11px; flex:none}
+.citem.done .cstate{color:#2E9B47; background:#E5F9E8}
+.citem.doing .cstate{color:#C98A00; background:#FFF4D8}
+
+/* ============ 家长设置 ============ */
+.ipt{
+  width:100%; border:2px solid #F4E7DF; border-radius:13px; padding:10px 12px; font-size:14px;
+  font-family:inherit; color:var(--ink); background:#FFFDFB; outline:none; font-weight:700;
+}
+.ipt:focus{border-color:#FFC2D4}
+.setrow{
+  display:flex; align-items:center; gap:7px; background:#fff; border-radius:18px; padding:9px 10px;
+  margin-bottom:9px; box-shadow:0 3px 0 rgba(233,209,196,.45);
+}
+.setrow .e-ipt{width:52px; text-align:center; padding:8px 2px; font-size:16px; flex:none}
+.setrow .n-ipt{flex:1; min-width:0; padding:8px 10px}
+.setrow .c-ipt{width:62px; text-align:center; padding:8px 4px; flex:none}
+.setrow .del{width:30px; height:30px; border-radius:10px; background:#FFF1F5; color:#E8466F; font-size:13px; font-weight:800; flex:none}
+.chk{width:22px; height:22px; accent-color:#FF6F91; flex:none}
+.emojis{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.echip{width:38px; height:38px; border-radius:12px; background:#F7EFEA; font-size:19px; display:grid; place-items:center}
+.echip:active{transform:translateY(2px)}
+.big-avatar{
+  width:76px; height:76px; border-radius:24px; background:linear-gradient(160deg,#FFD9E4,#FFC2D4);
+  display:grid; place-items:center; font-size:40px; box-shadow:0 5px 0 #F5AFC3; overflow:hidden; animation:none;
+}
+.big-avatar img{width:100%; height:100%; object-fit:cover}
+.avatar{padding:0; overflow:hidden}
+.avatar img{width:100%; height:100%; object-fit:cover; border-radius:16px}
+
 /* 庆祝 */
 .celebrate{position:fixed; inset:0; z-index:95; display:none; align-items:center; justify-content:center; pointer-events:none}
 .celebrate.show{display:flex}
@@ -335,172 +377,94 @@ button{font-family:inherit; border:0; background:none; cursor:pointer; color:inh
 <div class="confetti" id="confetti"></div>
 
 <script>
-/* ================= 素材地址（口语星球《小猪佩奇》跟读课 图片/音频） ================= */
-const A = {
- "p1_1": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TiJXbf5yxooxulxV2RPceTI5nvc",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KMiqbkJkcoA6X6xRsq3c43e2nrb"
- },
- "p1_2": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DwXHbVeyooG5WYxkm2AckxiYnjg",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A0Z4bvImcorU3WxOwYgc7Yk6nKd"
- },
- "p1_3": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NAaWbOcDnofZAExR3BDcQWoVnzf",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DuCtbZ7xnoOXsNx7NBgcJ9qsnId"
- },
- "p1_4": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZN2eb2BP5oqm3vxxC7QcVMeCn7c",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DFRLbAkDXo2bYxxcB5Yc5C5knxg"
- },
- "p1_5": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/K381bI8GJoZ69Yxvbb1cOSYLnnJ",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UloHb807ko2iSlxVRrmcnZEnnpc"
- },
- "p2_1": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XRnxbosw8oMcY2xgdQNcG6rlnXd",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UjHxbJY2loE5qaxvks8cX4GdnPh"
- },
- "p2_2": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KeB1bvo44oUuLGx97CUcMIyOnFh",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/N7FvbTWOAo2q3JxWEGvc9LlHnyd"
- },
- "p2_3": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Br7PbMji0oNtGixjHX8cTbZKn3d",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NZ7lblDVxoCXd0x65EscK2lVnRO"
- },
- "p2_4": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PUDVbUx6AoTmApxP1JwcDk40nqd",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DPtObAbieoLN04xTZOpchnKhnOb"
- },
- "p2_5": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RgyrbSrZpoKvbAxr9SbcUh0Qnjf",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RDWxbE8eIoZdFdxVxeEcmwNenXf"
- },
- "p3_1": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JNjDbALHmooOePxUDxZckCUMn1f",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YQRgbsRoRoCnmdxzCL9cQhzpnYd"
- },
- "p3_2": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZFs9bfbhdo8XvExy6T8cs0mJnMh",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ga66b85vOoPf0Uxv4pzcl1ainhe"
- },
- "p3_3": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CLwWbIbXwo6BcwxV4XNct3W8nKe",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L92xbS4UbosMGpxbWpVcgKcrnFc"
- },
- "p3_4": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NqhYbgqhno2wxKxzs93cTyjcndh",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EkK4bYR92oMMRGxKi47cSg9lnQv"
- },
- "p3_5": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AMxmbEIKjowt9CxqBPgcc3PYnKb",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L8OXbqv34oZchaxDe75c3gUxneg"
- },
- "p4_1": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Yz2YbkcoNoTrRwxmk5XcmpUDnTh",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HKH2bUlLroKBUOxHI0pcjTtwnNh"
- },
- "p4_2": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QRsYbtQc2onMXWxoyImcsKg6nOf",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OysVbkczmobSHtxBLE2c0alVnOe"
- },
- "p4_3": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DKcLbX015oNCCJxMyFNcesh0nbg",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HmpQbtOLjowCGAxLrL2cwqj8nog"
- },
- "p4_4": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O2OVbeL0qoJ9Pzx5OcZc5cB3nkc",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NQXdbqX9DoGSVuxW7c7c0jcsnmh"
- },
- "p4_5": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P6nmbnGgTocJ0vxULh3c67Dbn77",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WaZIbcoU1ott30xQDKhczYVdnJh"
- },
- "p5_1": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AxHMboEKGohJ93x8clccAAbsnhh",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Zd27bgFfiopKYexJjqKcyBD1nAh"
- },
- "p5_2": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Og0vb82awok0g2x2BGDcQ2fcnfd",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BgrFbgKtCohla6xxM39cr8r5nyg"
- },
- "p5_3": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/N8TUbEDfsoHZY4xwgzLcakcCn5f",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YwORbO9HKoW1GFx3NzNcUzG1nIk"
- },
- "p5_4": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AO8Sb9t99oNVdFxiIZocbjMOnff",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V58jbCrxDodLdNx31HjcchGAnug"
- },
- "p5_5": {
-  "img": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TszZbS1eMon5w1x6Jdlc0LXvnXy",
-  "mp3": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V6bpbBH9ho8qMkxeDjYcQXZNnbf"
- }
-};
+/* ================= 素材（随仓库一起发布，相对路径） ================= */
+const imgOf = k => 'assets/' + k + '.jpg';
+const mp3Of = k => 'assets/' + k + '.mp3';
 
-/* ================= 七天跟读课程内容 ================= */
-const PLAN = [
-  { day:1, title:'跳泥坑', sub:'Muddy Puddles', emoji:'🌧️', color:'#FF6F91', items:[
+/* ================= 课程内容（口语星球《小猪佩奇》跟读课） ================= */
+const COURSES = [
+  { id:1, title:'跳泥坑', sub:'Muddy Puddles', emoji:'🌧️', items:[
     { a:'p1_1', en:"It's raining, so Peppa and George can't play outside.", cn:'下雨啦，佩奇和乔治不能出去玩。' },
     { a:'p1_2', en:"The rain has stopped. Let's go out and play!", cn:'雨停啦，我们出去玩吧！' },
     { a:'p1_3', en:"Peppa loves jumping in muddy puddles.", cn:'佩奇喜欢跳泥坑。' },
     { a:'p1_4', en:"If you jump in muddy puddles, you must wear your boots.", cn:'想跳泥坑，就要先穿上雨靴哦。' },
     { a:'p1_5', en:"George loves jumping in muddy puddles, too.", cn:'乔治也喜欢跳泥坑。' }
   ]},
-  { day:2, title:'吹泡泡', sub:'Bubbles', emoji:'🫧', color:'#63C6EC', items:[
+  { id:2, title:'吹泡泡', sub:'Bubbles', emoji:'🫧', items:[
     { a:'p2_1', en:"Peppa and George are drinking juice with bubbles.", cn:'佩奇和乔治在喝带泡泡的果汁。' },
     { a:'p2_2', en:"Peppa has a bottle of bubble mixture.", cn:'佩奇有一瓶泡泡水。' },
     { a:'p2_3', en:"Look! I can make big bubbles!", cn:'看！我能吹出大泡泡！' },
     { a:'p2_4', en:"Mummy, can we make more bubbles?", cn:'妈妈，我们还能吹更多泡泡吗？' },
     { a:'p2_5', en:"They go outside to make more bubbles.", cn:'他们跑到外面去吹更多泡泡。' }
   ]},
-  { day:3, title:'放风筝', sub:'Flying a Kite', emoji:'🪁', color:'#4FCF6B', items:[
+  { id:3, title:'放风筝', sub:'Flying a Kite', emoji:'🪁', items:[
     { a:'p3_1', en:"Daddy Pig has a new kite.", cn:'猪爸爸有一个新风筝。' },
     { a:'p3_2', en:"Peppa is running with the kite.", cn:'佩奇拉着风筝跑呀跑。' },
     { a:'p3_3', en:"The kite is still on the ground.", cn:'风筝还躺在地上呢。' },
     { a:'p3_4', en:"Daddy Pig knows how to fly a kite.", cn:'猪爸爸最会放风筝啦。' },
     { a:'p3_5', en:"Hooray! The kite is flying high!", cn:'太棒啦！风筝飞得高高的！' }
   ]},
-  { day:4, title:'下雪啦', sub:'Snow', emoji:'❄️', color:'#6BA8F5', items:[
+  { id:4, title:'下雪啦', sub:'Snow', emoji:'❄️', items:[
     { a:'p4_1', en:"It's snowing! Everything is white.", cn:'下雪啦！到处都是白白的。' },
     { a:'p4_2', en:"Peppa and George put on their hats and coats.", cn:'佩奇和乔治戴上帽子、穿上外套。' },
     { a:'p4_3', en:"Let's make a snowman!", cn:'我们来堆一个雪人吧！' },
     { a:'p4_4', en:"George is making a big snowball!", cn:'乔治在滚一个大大的雪球！' },
     { a:'p4_5', en:"Peppa loves playing in the snow.", cn:'佩奇最喜欢在雪里玩。' }
   ]},
-  { day:5, title:'香香煎饼', sub:'Pancakes', emoji:'🥞', color:'#FFA93F', items:[
+  { id:5, title:'香香煎饼', sub:'Pancakes', emoji:'🥞', items:[
     { a:'p5_1', en:"Peppa and George are having pancakes for breakfast.", cn:'佩奇和乔治的早餐是煎饼。' },
     { a:'p5_2', en:"Mummy Pig is mixing the batter.", cn:'猪妈妈在搅拌面糊。' },
     { a:'p5_3', en:"Peppa helps Mummy make pancakes.", cn:'佩奇帮妈妈一起做煎饼。' },
     { a:'p5_4', en:"Wow! The pancake is flying!", cn:'哇！煎饼飞起来啦！' },
     { a:'p5_5', en:"Yummy! Pancakes are the best!", cn:'真好吃！煎饼最棒了！' }
   ]},
-  { day:6, title:'大复习', sub:'Review Day', emoji:'🏆', color:'#A98BFF', items:[
+  { id:6, title:'手工作业', sub:'School Project', emoji:'🏰', items:[
+    { a:'c6_1', en:"Today we have a school project.", cn:'今天我们有一个手工作业。' },
+    { a:'c6_2', en:"Peppa and Mummy Pig are making a model.", cn:'佩奇和妈妈一起做手工。' },
+    { a:'c6_3', en:"Peppa paints a big castle.", cn:'佩奇画了一座大城堡。' },
+    { a:'c6_4', en:"They have a big box of things.", cn:'他们有一大箱材料。' },
+    { a:'c6_5', en:"Look! Our castle is ready!", cn:'看！我们的城堡做好啦！' }
+  ]},
+  { id:7, title:'校车出游', sub:'School Bus Trip', emoji:'🚌', items:[
+    { a:'c7_1', en:"The children are on the school bus.", cn:'小朋友们坐上校车啦。' },
+    { a:'c7_2', en:"Peppa and George get on the bus.", cn:'佩奇和乔治上车啦。' },
+    { a:'c7_3', en:"Everyone sits down on the bus.", cn:'大家在校车上坐好啦。' },
+    { a:'c7_4', en:"The bus goes up the mountain.", cn:'校车开上山啦。' },
+    { a:'c7_5', en:"What a lovely view!", cn:'风景真美呀！' }
+  ]},
+  { id:8, title:'去幼儿园', sub:'The Playgroup', emoji:'🎨', items:[
+    { a:'c8_1', en:"This is the playgroup.", cn:'这是幼儿园。' },
+    { a:'c8_2', en:"Daddy Pig takes Peppa and George to the playgroup.", cn:'猪爸爸送佩奇和乔治去幼儿园。' },
+    { a:'c8_3', en:"Peppa meets her friends.", cn:'佩奇见到了好朋友们。' },
+    { a:'c8_4', en:"The children are drawing pictures.", cn:'小朋友们在画画。' },
+    { a:'c8_5', en:"Peppa loves painting at the playgroup.", cn:'佩奇最喜欢在幼儿园画画。' }
+  ]},
+  { id:9, title:'大复习', sub:'Review Day', emoji:'🏆', items:[
     { a:'p1_3', en:"Peppa loves jumping in muddy puddles.", cn:'佩奇喜欢跳泥坑。' },
     { a:'p2_1', en:"Peppa and George are drinking juice with bubbles.", cn:'佩奇和乔治在喝带泡泡的果汁。' },
     { a:'p3_5', en:"Hooray! The kite is flying high!", cn:'太棒啦！风筝飞得高高的！' },
-    { a:'p4_2', en:"Peppa and George put on their hats and coats.", cn:'佩奇和乔治戴上帽子、穿上外套。' },
+    { a:'c6_5', en:"Look! Our castle is ready!", cn:'看！我们的城堡做好啦！' },
     { a:'p5_3', en:"Peppa helps Mummy make pancakes.", cn:'佩奇帮妈妈一起做煎饼。' }
   ]},
-  { day:7, title:'毕业小舞台', sub:'Final Show', emoji:'🎓', color:'#FF6F91', items:[
+  { id:10, title:'毕业小舞台', sub:'Final Show', emoji:'🎓', items:[
     { a:'p1_1', en:"It's raining, so Peppa and George can't play outside.", cn:'下雨啦，佩奇和乔治不能出去玩。' },
-    { a:'p2_5', en:"They go outside to make more bubbles.", cn:'他们跑到外面去吹更多泡泡。' },
-    { a:'p3_1', en:"Daddy Pig has a new kite.", cn:'猪爸爸有一个新风筝。' },
+    { a:'c7_1', en:"The children are on the school bus.", cn:'小朋友们坐上校车啦。' },
+    { a:'c8_3', en:"Peppa meets her friends.", cn:'佩奇见到了好朋友们。' },
     { a:'p4_3', en:"Let's make a snowman!", cn:'我们来堆一个雪人吧！' },
     { a:'p5_5', en:"Yummy! Pancakes are the best!", cn:'真好吃！煎饼最棒了！' }
   ]}
 ];
 
-const GIFTS = [
-  { id:'g1', emoji:'🐷', name:'小猪贴纸 1 张', desc:'贴在书包上超酷', cost:40 },
-  { id:'g2', emoji:'📺', name:'动画片 15 分钟', desc:'和爸爸妈妈一起看', cost:80 },
-  { id:'g3', emoji:'📖', name:'睡前故事 1 个', desc:'今晚由你点播', cost:100 },
-  { id:'g4', emoji:'🍦', name:'冰淇淋 1 个', desc:'甜甜的奖励', cost:120 },
-  { id:'g5', emoji:'🛝', name:'公园玩 1 小时', desc:'滑梯秋千全都要', cost:180 },
-  { id:'g6', emoji:'👩‍🏫', name:'当一次小老师', desc:'教爸爸妈妈读英语', cost:240 },
-  { id:'g7', emoji:'🎬', name:'周末电影院', desc:'挑一部喜欢的电影', cost:260 },
-  { id:'g8', emoji:'🚗', name:'小汽车玩具', desc:'心愿大奖', cost:300 }
+/* 奖品的默认清单（家长可以随意增删改，存在本机） */
+const DEF_GIFTS = [
+  { id:'g1', emoji:'🐷', name:'小猪贴纸 1 张', desc:'贴在书包上超酷', cost:40, on:true },
+  { id:'g2', emoji:'📺', name:'动画片 15 分钟', desc:'和爸爸妈妈一起看', cost:80, on:true },
+  { id:'g3', emoji:'📖', name:'睡前故事 1 个', desc:'今晚由你点播', cost:100, on:true },
+  { id:'g4', emoji:'🍦', name:'冰淇淋 1 个', desc:'甜甜的奖励', cost:120, on:true },
+  { id:'g5', emoji:'🛝', name:'公园玩 1 小时', desc:'滑梯秋千全都要', cost:180, on:true },
+  { id:'g6', emoji:'👩‍🏫', name:'当一次小老师', desc:'教爸爸妈妈读英语', cost:240, on:true },
+  { id:'g7', emoji:'🎬', name:'周末电影院', desc:'挑一部喜欢的电影', cost:260, on:true },
+  { id:'g8', emoji:'🚗', name:'小汽车玩具', desc:'心愿大奖', cost:300, on:true }
 ];
 
 const PASS = 60;
@@ -512,17 +476,38 @@ function loadState(){
   try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){}
   if(!s) s = { points:20, days:{}, ledger:[{ t:Date.now(), v:20, r:'新朋友见面礼' }], redemptions:[], lastDate:'', streak:0, bestStreak:0, recCount:0 };
   s.days = s.days || {}; s.ledger = s.ledger || []; s.redemptions = s.redemptions || [];
+  s.profile = Object.assign({ name:'小跟读家', avatar:'' }, s.profile || {});
+  if(!s.gifts || !s.gifts.length) s.gifts = DEF_GIFTS.map(g => Object.assign({}, g));
+  if(!s.v2){
+    if(s.days[6] && !s.days[9]){ s.days[9] = s.days[6]; delete s.days[6]; }
+    if(s.days[7] && !s.days[10]){ s.days[10] = s.days[7]; delete s.days[7]; }
+    s.v2 = 1;
+  }
   return s;
 }
 let S = loadState();
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 function todayStr(){ const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function dateStr(off){ const d = new Date(); d.setDate(d.getDate()+off); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+function courseOf(id){ return COURSES.find(c => c.id === id) || COURSES[0]; }
+function courseNo(id){ const i = COURSES.findIndex(c => c.id === id); return i < 0 ? 1 : i + 1; }
 function dayRec(n){ if(!S.days[n]) S.days[n] = { scores:{}, done:false, date:'' }; return S.days[n]; }
 function isDone(n){ return !!(S.days[n] && S.days[n].done); }
-function curDay(){ for(const p of PLAN){ if(!isDone(p.day)) return p.day; } return 7; }
-function planOf(n){ return PLAN.find(p => p.day === n); }
-function pts(n){ const r = S.days[n]; if(!r) return 0; return Object.values(r.scores).reduce((a,b)=>a+b,0); }
+function passCount(n){ const r = S.days[n]; if(!r) return 0; return Object.values(r.scores || {}).filter(v => v >= PASS).length; }
+function curCourse(){
+  const c = COURSES.find(x => !isDone(x.id));
+  return c ? c.id : COURSES[COURSES.length - 1].id;
+}
+function nextUndone(id){
+  const i = COURSES.findIndex(c => c.id === id);
+  for(let k = 1; k <= COURSES.length; k++){
+    const c = COURSES[(i + k) % COURSES.length];
+    if(!isDone(c.id)) return c.id;
+  }
+  return id;
+}
+function activeGifts(){ return S.gifts.filter(g => g.on !== false).slice().sort((a,b) => a.cost - b.cost); }
 
 function addPoints(v, reason){
   S.points += v;
@@ -540,7 +525,7 @@ function toast(msg){
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), 1900);
 }
-function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 /* 音效 */
 let AC = null;
@@ -584,7 +569,7 @@ function confetti(n){
 /* ================= 路由 ================= */
 let route = { name:'home', day:1 };
 function go(name, day){
-  route = { name, day: day || curDay() };
+  route = { name, day: day || curCourse() };
   closeSheet();
   window.scrollTo({ top:0 });
   render();
@@ -592,20 +577,22 @@ function go(name, day){
 function parseHash(){
   const h = location.hash.replace(/^#\/?/, '');
   const [n, d] = h.split('/');
-  if(n === 'learn') return { name:'learn', day: clamp(parseInt(d||'1',10), 1, 7) };
+  if(n === 'learn') return { name:'learn', day: clamp(parseInt(d||'1',10), 1, COURSES.length) };
   if(n === 'shop') return { name:'shop' };
+  if(n === 'setup') return { name:'setup' };
   if(n === 'me') return { name:'me' };
   return { name:'home' };
 }
 window.addEventListener('hashchange', ()=>{ route = parseHash(); render(); });
 
 /* ================= 顶栏 & 导航 ================= */
-function tabName(){ return route.name; }
+function tabName(){ return route.name === 'setup' ? 'shop' : route.name; }
 function renderTop(){
-  const tb = $('#topbar');
-  tb.innerHTML = `
-    <div class="avatar">🐷</div>
-    <div class="who"><b>小跟读家</b><span>佩奇跟读星球 · 第 ${curDay()} 天</span></div>
+  const c = courseOf(curCourse());
+  const av = S.profile.avatar;
+  $('#topbar').innerHTML = `
+    <button class="avatar" data-act="profile" title="点这里换头像、改名字">${av ? `<img src="${av}" alt="">` : '🐷'}</button>
+    <div class="who" data-act="profile"><b>${esc(S.profile.name || '小跟读家')}</b><span>佩奇跟读星球 · 推荐「${c.title}」</span></div>
     <div class="pill coin">⭐<span>${S.points}</span></div>
     <div class="pill fire">🔥<span>${S.streak}</span></div>`;
 }
@@ -624,69 +611,84 @@ function renderTab(){
 }
 
 /* ================= 首页 ================= */
-function ringPct(){
-  const d = curDay(); const r = S.days[d];
-  const got = r ? Object.values(r.scores).filter(v => v >= PASS).length : 0;
-  return got / 5;
+function todayStats(){
+  const t = todayStr(); let pass = 0, sum = 0, n = 0;
+  COURSES.forEach(c => {
+    const r = S.days[c.id];
+    if(!r || r.date !== t) return;
+    Object.values(r.scores || {}).forEach(v => { if(v >= PASS) pass++; sum += v; n++; });
+  });
+  return { pass, avg: n ? Math.round(sum/n) : 0 };
+}
+function courseRow(c){
+  const n = c.items.length, done = isDone(c.id), cnt = passCount(c.id);
+  const st = done ? '已打卡' : (cnt ? cnt + '/' + n : '未开始');
+  const cls = done ? 'done' : (cnt ? 'doing' : '');
+  return `<button class="citem ${cls}" data-act="course" data-day="${c.id}">
+    <div class="cemoji">${c.emoji}</div>
+    <div class="cbody">
+      <b>${courseNo(c.id)}. ${c.title} ${done ? '✅' : ''}</b>
+      <span>${c.sub} · 共 ${n} 句</span>
+      <div class="prog"><i style="width:${Math.round(cnt/n*100)}%"></i></div>
+    </div>
+    <div class="cstate">${st}</div>
+  </button>`;
 }
 function renderHome(){
-  const d = curDay(); const p = planOf(d); const r = S.days[d];
+  const cid = curCourse(), p = courseOf(cid), r = S.days[cid];
   const scores = r ? r.scores : {};
-  const passCount = Object.values(scores).filter(v => v >= PASS).length;
-  const avg = Object.keys(scores).length ? Math.round(Object.values(scores).reduce((a,b)=>a+b,0) / Object.keys(scores).length) : 0;
-  const todayStars = Object.values(scores).reduce((a,v)=>a + starsOf(v), 0);
-  const goalGift = GIFTS.filter(g => g.cost > S.points).sort((a,b)=>a.cost-b.cost)[0] || GIFTS[GIFTS.length-1];
-  const left = Math.max(0, goalGift.cost - S.points);
-  const gPct = clamp(S.points / goalGift.cost * 100, 0, 100);
+  const n = p.items.length;
+  const cnt = passCount(cid);
+  const t = todayStats();
+  const allDone = COURSES.every(x => isDone(x.id));
+  const gi = activeGifts();
+  const goal = gi.find(g => g.cost > S.points) || gi[gi.length-1] || null;
+  const left = goal ? Math.max(0, goal.cost - S.points) : 0;
+  const gPct = goal ? clamp(S.points / goal.cost * 100, 0, 100) : 0;
 
-  const week = PLAN.map(p2 => {
-    const done = isDone(p2.day), now = p2.day === d && !done;
-    return `<div class="day ${done?'done':''} ${now?'now':''} ${(!done && p2.day > d)?'lock':''}">
-      <b>第${p2.day}天</b><div class="ic">${done ? '✅' : (now ? p2.emoji : '🔒')}</div></div>`;
-  }).join('');
-
-  const done = isDone(d);
-  const cta = done ? (d < 7 ? `今天读完啦，明天见 ${planOf(Math.min(d+1,7)).emoji}` : '七天全部完成，太厉害啦 🎉')
-                   : (passCount > 0 ? `继续跟读（${passCount}/5）` : '开始今天跟读');
+  const done = isDone(cid);
+  const cta = done ? '这一课打卡啦，去挑下一课 →'
+                   : (cnt > 0 ? `继续跟读（${cnt}/${n}）` : '开始这一课跟读');
 
   $('#view').innerHTML = `
   <section class="hero fade">
     <div class="dayline">
-      <span class="dotw">第 ${d} 天 / 共 7 天</span>
-      <span>${done ? '今日已打卡 ✅' : '今日任务 5 句'}</span>
+      <span class="dotw">推荐 · 第 ${courseNo(cid)} 课 / 共 ${COURSES.length} 课</span>
+      <span>${done ? '已打卡 ✅' : `本课 ${n} 句`}</span>
     </div>
     <h2><span class="em">${p.emoji}</span>${p.title}</h2>
     <p class="sub">${p.sub} · 跟着佩奇读英语</p>
-    <div class="dots">${[0,1,2,3,4].map(i => `<i class="${(scores[i]||0) >= PASS ? 'on':''}"></i>`).join('')}</div>
-    <button class="btn-main ${done?'done':''}" data-act="${done?'noop':'learn'}">${done ? '🎉 ' : '🎤 '}${cta}</button>
+    <div class="dots">${Array.from({length:n}).map((_,i) => `<i class="${(scores[i]||0) >= PASS ? 'on':''}"></i>`).join('')}</div>
+    <button class="btn-main ${done?'done':''}" data-act="${done ? 'course-next' : 'learn'}">${done ? '👉 ' : '🎤 '}${cta}</button>
   </section>
 
-  <div class="sec-title"><h3>我的打卡日历</h3><span class="more">连续 ${S.streak} 天 🔥</span></div>
-  <div class="week">${week}</div>
+  <div class="sec-title"><h3>全部课程（想读哪课点哪课）</h3><span class="more">${COURSES.filter(x=>isDone(x.id)).length}/${COURSES.length} 已打卡</span></div>
+  <div id="courseList">${COURSES.map(courseRow).join('')}</div>
 
   <div class="tiles">
-    <div class="tile"><em>${avg||'-'}</em><span>今日平均分</span></div>
-    <div class="tile"><em>${todayStars}</em><span>今日小星星</span></div>
-    <div class="tile"><em>${passCount}/5</em><span>已读句子</span></div>
+    <div class="tile"><em>${t.pass}</em><span>今日已读句子</span></div>
+    <div class="tile"><em>${t.avg||'-'}</em><span>今日平均分</span></div>
+    <div class="tile"><em>${S.streak}</em><span>连续打卡 🔥</span></div>
   </div>
 
   <div class="sec-title"><h3>离奖品还差一点</h3><span class="more" data-act="shop">去兑换 →</span></div>
-  <div class="card goal">
-    <div class="g-emoji">${goalGift.emoji}</div>
+  ${goal ? `<div class="card goal">
+    <div class="g-emoji">${goal.emoji}</div>
     <div class="g-main">
-      <b>${goalGift.name}</b>
-      <p>还差 <b style="color:var(--pink-d)">${left}</b> 积分就能兑换</p>
+      <b>${esc(goal.name)}</b>
+      <p>${left ? `还差 <b style="color:var(--pink-d)">${left}</b> 积分就能兑换` : '积分够了，去商店挑一个吧！'}</p>
       <div class="bar"><i style="width:${gPct}%"></i></div>
     </div>
-  </div>
+  </div>` : `<div class="card goal"><div class="g-emoji">🎁</div><div class="g-main"><b>还没有上架的奖品</b><p>点右上角「家长设置」加几个吧</p></div></div>`}
 
   <div class="sec-title"><h3>怎么玩</h3></div>
   <div class="card" style="font-size:12.5px;line-height:1.9;color:#7C645B;font-weight:600">
-    1️⃣ 先点 <b style="color:var(--pink-d)">🔊 听范读</b>，听佩奇怎么说<br>
-    2️⃣ 点 <b style="color:var(--pink-d)">🎤 大话筒</b>读一遍，读完自动打分<br>
+    1️⃣ 在课程列表里<b style="color:var(--pink-d)">自己挑一课</b>，想读哪课读哪课<br>
+    2️⃣ 先点 <b style="color:var(--pink-d)">🔊 听范读</b>，再点 <b style="color:var(--pink-d)">🎤 大话筒</b>读一遍<br>
     3️⃣ 不满意就 <b style="color:var(--pink-d)">🔁 再读一次</b>，读得越好星星越多<br>
-    4️⃣ 5 句都读完就能 <b style="color:var(--pink-d)">打卡</b>，积分去换奖品
-  </div>`;
+    4️⃣ 一课 5 句都读完就能 <b style="color:var(--pink-d)">打卡</b>，积分去换奖品
+  </div>
+  <div style="height:6px"></div>`;
 }
 
 /* ================= 评分 ================= */
@@ -702,7 +704,6 @@ function lcs(a, b){
   for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++){
     dp[i][j] = a[i-1] === b[j-1] ? dp[i-1][j-1]+1 : Math.max(dp[i-1][j], dp[i][j-1]);
   }
-  // 回溯出命中的词
   const hits = new Set(); let i = a.length, j = b.length;
   while(i>0 && j>0){
     if(a[i-1] === b[j-1]){ hits.add(i-1); i--; j--; }
@@ -712,28 +713,29 @@ function lcs(a, b){
 }
 
 /* ================= 跟读页 ================= */
-let L = { day:1, idx:0, playing:false, target:'', audioEl:null };
+let L = { day:1, idx:0, playing:false, target:'', refDur:0 };
 let R = { mr:null, stream:null, chunks:[], ctx:null, analyser:null, samples:[], t0:0, timer:0, asr:null, transcript:'', blobUrl:'', dur:0, fallback:false, running:false };
 
 function renderLearn(){
-  const p = planOf(route.day);
-  route.day = p.day;
-  L.day = p.day;
-  const r = dayRec(p.day);
+  const p = courseOf(route.day);
+  route.day = p.id;
+  L.day = p.id;
+  const n = p.items.length;
+  const r = dayRec(p.id);
   const doneIdx = Object.keys(r.scores).map(Number).filter(i => r.scores[i] >= PASS);
   L.idx = 0;
-  for(let i=0;i<5;i++){ if(!doneIdx.includes(i)){ L.idx = i; break; } }
+  for(let i=0;i<n;i++){ if(!doneIdx.includes(i)){ L.idx = i; break; } }
 
   $('#view').innerHTML = `
   <div class="learn-top">
     <button class="iconbtn" data-act="back">‹</button>
-    <div class="lt"><b>第 ${p.day} 天 · ${p.title}</b><span>${p.sub} · 看图片跟读</span></div>
-    <button class="iconbtn" data-act="steps">${doneIdx.length}/5</button>
+    <div class="lt"><b>第 ${courseNo(p.id)} 课 · ${p.title}</b><span>${p.sub} · 看图片跟读</span></div>
+    <button class="iconbtn" data-act="back">${doneIdx.length}/${n}</button>
   </div>
 
   <div class="pic fade">
     <img id="learnImg" src="" alt="">
-    <div class="badge" id="picBadge">第 1 句 / 共 5 句</div>
+    <div class="badge" id="picBadge">第 1 句 / 共 ${n} 句</div>
     <button class="playmini" data-act="listen">🔊</button>
   </div>
 
@@ -757,21 +759,24 @@ function renderLearn(){
 
   <div class="result" id="result"></div>
 
+  <div style="display:flex;gap:10px;margin-top:18px">
+    <button class="btn-ghost" data-act="back">返回课程列表</button>
+  </div>
   <div style="height:16px"></div>`;
 
   paintLearn();
-  // 语音识别是否可用提示
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!SR) setTimeout(()=>{ if($('#rectip')) $('#rectip').textContent = '这台设备不支持语音识别，将按「响亮 + 完整 + 流利」打分'; }, 600);
 }
 
 function paintLearn(){
-  const p = planOf(L.day);
+  const p = courseOf(L.day);
+  const n = p.items.length;
   const it = p.items[L.idx];
   const scores = dayRec(L.day).scores;
-  $('#learnImg').src = A[it.a].img;
+  $('#learnImg').src = imgOf(it.a);
   $('#learnImg').alt = p.title;
-  $('#picBadge').textContent = `第 ${L.idx+1} 句 / 共 5 句`;
+  $('#picBadge').textContent = `第 ${L.idx+1} 句 / 共 ${n} 句`;
   $('#sentIdx').textContent = L.idx + 1;
   $('#enBox').innerHTML = it.en.split(/\s+/).map(w => `<w>${esc(w)}</w>`).join(' ');
   $('#cnBox').textContent = it.cn;
@@ -784,15 +789,15 @@ function paintLearn(){
   $('#result').innerHTML = '';
   const bm = $('#btnMine');
   bm.classList.add('off');
-  if(R.blobUrl && R.blobUrl !== '') bm.classList.remove('off');
+  if(R.blobUrl) bm.classList.remove('off');
 }
 
 /* --- 播放范读 --- */
 function listenRef(){
-  if(!A[planOf(L.day).items[L.idx].a]) return;
-  const url = A[planOf(L.day).items[L.idx].a].mp3;
+  const it = courseOf(L.day).items[L.idx];
+  if(!it) return;
   const pl = $('#player');
-  pl.src = url; pl.currentTime = 0;
+  pl.src = mp3Of(it.a); pl.currentTime = 0;
   const box = $('#sentenceBox');
   box.classList.add('playing');
   pl.onended = ()=> box.classList.remove('playing');
@@ -845,7 +850,6 @@ async function startRec(){
     R.mr.start();
   }catch(e){ return demoMode('录音没能正常启动。'); }
 
-  // 语音识别
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(SR){
     try{
@@ -915,10 +919,10 @@ function runDemo(){
 }
 
 function judge(demo){
-  const it = planOf(L.day).items[L.idx];
+  const p = courseOf(L.day), n = p.items.length;
+  const it = p.items[L.idx];
   const target = normWords(it.en);
 
-  // 时长参考
   const refDur = (L.refDur && L.refDur > .5) ? L.refDur : Math.max(2.2, target.length * 0.52);
   let comp, loud, flu;
   const s = R.samples.filter(x => isFinite(x));
@@ -930,7 +934,6 @@ function judge(demo){
     comp = 100 - Math.min(100, Math.abs(ratio - 1.04) * 88);
     flu = clamp((voiced - .12) / .55, 0, 1) * 100;
   } else {
-    // 体验/无采样：按完成度给中等偏上的分
     loud = 74 + Math.random()*12;
     comp = 76 + Math.random()*14;
     flu = 72 + Math.random()*16;
@@ -961,7 +964,6 @@ function judge(demo){
   const firstTime = dayRec(L.day).scores[L.idx] == null;
   const oldBest = dayRec(L.day).scores[L.idx] || 0;
 
-  // 词高亮
   const words = $$('#enBox w');
   words.forEach(w => { w.classList.remove('hit','miss'); });
   if(hits.size){
@@ -971,7 +973,6 @@ function judge(demo){
 
   S.recCount = (S.recCount || 0) + 1;
 
-  // 记分（保留最好成绩）
   if(score >= PASS){
     const rec = dayRec(L.day);
     if(score > (rec.scores[L.idx] || 0)){
@@ -979,7 +980,7 @@ function judge(demo){
       rec.date = todayStr();
       if(firstTime){
         let gain = 5 + (stars === 3 ? 3 : 0);
-        addPoints(gain, `第${L.day}天 第${L.idx+1}句 跟读达标`);
+        addPoints(gain, `第${courseNo(L.day)}课 第${L.idx+1}句 跟读达标`);
       }
     }
   } else if(firstTime){
@@ -994,8 +995,7 @@ function judge(demo){
 }
 
 function showResult(score, stars, m){
-  const it = planOf(L.day).items[L.idx];
-  const p = planOf(L.day);
+  const p = courseOf(L.day), n = p.items.length;
   const C = 2 * Math.PI * 52;
   const msgs = score >= 92 ? ['太棒啦！像佩奇一样标准 🎉','这句话你说得特别清楚，三星到手！']
             : score >= 85 ? ['非常棒！发音很漂亮 ✨','继续保持，再读一次可能就满分啦！']
@@ -1003,8 +1003,9 @@ function showResult(score, stars, m){
             : score >= 45 ? ['有进步！再来一次吧 💪','先把每个词读清楚，速度不用太快。']
             : ['别着急，先听一遍 🔊','跟着佩奇一个词一个词地读，你也可以很棒！'];
   const best = dayRec(L.day).scores[L.idx];
-  const isLast = L.idx >= 4;
-  const allPass = (()=>{ const sc = Object.assign({}, dayRec(L.day).scores); sc[L.idx] = Math.max(sc[L.idx]||0, score); return [0,1,2,3,4].every(i => (sc[i]||0) >= PASS); })();
+  const isLast = L.idx >= n - 1;
+  const allPass = (()=>{ const sc = Object.assign({}, dayRec(L.day).scores); sc[L.idx] = Math.max(sc[L.idx]||0, score);
+    return Array.from({length:n}).every(i => (sc[i]||0) >= PASS); })();
 
   const subRow = (label, val, color) => `
     <div class="sub"><span>${label}</span><div class="b"><i style="background:${color}" data-w="${Math.round(val)}"></i></div><b>${Math.round(val)}</b></div>`;
@@ -1036,12 +1037,11 @@ function showResult(score, stars, m){
     ${best ? `<div class="heard" style="background:#FFF7E3">这句最好成绩：${best} 分 ${'⭐'.repeat(starsOf(best))}</div>` : ''}
     <div class="resbtns">
       <button class="btn-ghost" data-act="again">🔁 再读一次</button>
-      <button class="btn-solid" data-act="${allPass ? 'checkin' : 'next'}">${allPass ? '🎯 完成打卡' : (isLast ? '下一句 →' : '下一句 →')}</button>
+      <button class="btn-solid" data-act="${allPass ? 'checkin' : 'next'}">${allPass ? '🎯 完成这一课打卡' : '下一句 →'}</button>
     </div>`;
   $('#result').classList.add('show');
   $('#btnMine').classList.remove('off');
 
-  // 动起来
   const ring = $('#ringfg'), num = $('#scoreNum');
   requestAnimationFrame(()=>{ ring.style.strokeDashoffset = String(C * (1 - score/100)); });
   $$('#result .sub .b i').forEach(el => { const w = el.dataset.w; requestAnimationFrame(()=>{ el.style.width = w + '%'; }); });
@@ -1060,22 +1060,22 @@ function showResult(score, stars, m){
 
 /* --- 打卡 --- */
 function doCheckin(){
-  const p = planOf(L.day);
+  const p = courseOf(L.day);
   const rec = dayRec(L.day);
-  if(rec.done){ toast('今天已经打卡啦'); return; }
-  const allPass = [0,1,2,3,4].every(i => (rec.scores[i]||0) >= PASS);
+  if(rec.done){ toast('这一课已经打卡啦'); return; }
+  const n = p.items.length;
+  const allPass = Array.from({length:n}).every(i => (rec.scores[i]||0) >= PASS);
   if(!allPass){ toast('还有句子没读到 60 分哦'); return; }
 
   rec.done = true; rec.date = todayStr();
-  // 连续天数
   const t = todayStr();
-  if(S.lastDate === t){ /* 同一天重复，不动 */ }
+  if(S.lastDate === t){ /* 同一天已计过连续，不加 */ }
   else if(S.lastDate === dateStr(-1)) { S.streak = (S.streak||0) + 1; }
   else { S.streak = 1; }
   S.lastDate = t;
   S.bestStreak = Math.max(S.bestStreak || 0, S.streak);
 
-  addPoints(15, `第${p.day}天 打卡成功`);
+  addPoints(15, `第${courseNo(p.id)}课 ${p.title} 打卡成功`);
   let bonus = '';
   if(S.streak === 3){ addPoints(20, '连续打卡 3 天奖励'); bonus = '＋连续 3 天奖励 20 积分！'; }
   if(S.streak === 7){ addPoints(50, '连续打卡 7 天大奖'); bonus = '＋连续 7 天大奖 50 积分！'; }
@@ -1084,12 +1084,12 @@ function doCheckin(){
   sfx.win();
   confetti(60);
 
-  const avg = Math.round(Object.values(rec.scores).reduce((a,b)=>a+b,0) / 5);
+  const avg = Math.round(Object.values(rec.scores).reduce((a,b)=>a+b,0) / n);
   const totalStars = Object.values(rec.scores).reduce((a,v)=>a+starsOf(v), 0);
   const cel = $('#celebrate');
   cel.innerHTML = `<div class="inner">
     <div class="big">🎉</div>
-    <h2>第 ${p.day} 天打卡成功！</h2>
+    <h2>「${p.title}」打卡成功！</h2>
     <p>平均 ${avg} 分 · 共 ${totalStars} 颗小星星<br>${bonus ? '<b style="color:#E8466F">'+bonus+'</b><br>' : ''}已获得 <b style="color:#E8466F">+15</b> 积分</p>
     <button class="btn-solid" data-act="celebrate-ok" style="width:100%">太棒了！</button>
   </div>`;
@@ -1098,29 +1098,36 @@ function doCheckin(){
 
 /* ================= 商城 ================= */
 function renderShop(){
-  const canBuy = GIFTS.map(g => S.points >= g.cost);
+  const gi = activeGifts();
+  const next = gi.find(g => g.cost > S.points);
   $('#view').innerHTML = `
   <div style="height:8px"></div>
   <section class="balance fade">
     <div style="font-size:12.5px;font-weight:800;opacity:.8">我的积分</div>
     <h2>${S.points}</h2>
-    <p>${(()=>{const n=GIFTS.filter(g=>g.cost>S.points).sort((a,b)=>a.cost-b.cost)[0];return n?`再攒 ${n.cost-S.points} 分就能兑换「${n.name}」`:`所有奖品都对你开放啦，随便挑！`;})()}</p>
+    <p>${next ? `再攒 ${next.cost-S.points} 分就能兑换「${esc(next.name)}」` : (gi.length ? '所有奖品都对你开放啦，随便挑！' : '奖品还没上架，请家长点右上角设置')}</p>
     <div class="coinbig">🏅</div>
   </section>
 
-  <div class="sec-title"><h3>奖品小商店</h3><span class="more">读得越好，攒得越快</span></div>
-  <div class="grid2">
-    ${GIFTS.map((g,i) => `
-      <div class="gift">
-        ${canBuy[i] ? '<div class="tag">可兑换</div>' : ''}
+  <div class="sec-title"><h3>奖品小商店</h3><span class="more" data-act="setup">家长设置 ⚙️</span></div>
+  ${gi.length ? `<div class="grid2">
+    ${gi.map(g => {
+      const ok = S.points >= g.cost;
+      return `<div class="gift">
+        ${ok ? '<div class="tag">可兑换</div>' : ''}
         <div class="gi">${g.emoji}</div>
-        <b>${g.name}</b><small>${g.desc}</small>
-        <div class="cost ${canBuy[i]?'ok':''}">⭐ ${g.cost}</div>
-        <button data-act="redeem" data-id="${g.id}" ${canBuy[i]?'':'disabled'}>
-          ${canBuy[i] ? '立即兑换' : '还差 ' + (g.cost - S.points)}
+        <b>${esc(g.name)}</b><small>${esc(g.desc || '')}</small>
+        <div class="cost ${ok?'ok':''}">⭐ ${g.cost}</div>
+        <button data-act="redeem" data-id="${g.id}" ${ok?'':'disabled'}>
+          ${ok ? '立即兑换' : '还差 ' + (g.cost - S.points)}
         </button>
-      </div>`).join('')}
-  </div>
+      </div>`;
+    }).join('')}
+  </div>` : `<div class="card" style="text-align:center;padding:26px 18px">
+      <div style="font-size:36px">🎁</div>
+      <p style="font-size:13px;color:var(--muted);font-weight:700;margin:8px 0 14px">还没有上架的奖品<br>请家长点右上角「家长设置」添加</p>
+      <button class="btn-solid" style="width:100%" data-act="setup">去设置奖品</button>
+    </div>`}
 
   <div class="sec-title"><h3>我的兑换券</h3><span class="more">${S.redemptions.length} 张</span></div>
   <div class="list">
@@ -1136,13 +1143,13 @@ function renderShop(){
   <div class="card" style="font-size:12.5px;line-height:2;color:#7C645B;font-weight:600">
     • 每句跟读 ≥60 分：<b style="color:var(--pink-d)">+5 积分</b><br>
     • 拿到三颗星：<b style="color:var(--pink-d)">再 +3 积分</b><br>
-    • 每天 5 句全读完并打卡：<b style="color:var(--pink-d)">+15 积分</b><br>
+    • 一课 5 句全读完并打卡：<b style="color:var(--pink-d)">+15 积分</b><br>
     • 连续打卡 3 天 / 7 天：<b style="color:var(--pink-d)">+20 / +50 积分</b>
   </div>
   <div style="height:8px"></div>`;
 }
-function redeem(id, btn){
-  const g = GIFTS.find(x => x.id === id);
+function redeem(id){
+  const g = S.gifts.find(x => x.id === id);
   if(!g) return;
   if(S.points < g.cost){ toast('积分还不够，再读几句吧'); return; }
   S.points -= g.cost;
@@ -1164,28 +1171,114 @@ function redeem(id, btn){
   `);
 }
 
+/* ================= 家长：奖品设置 ================= */
+let PARENT_ANS = 0;
+function askParent(){
+  const a = 3 + Math.floor(Math.random()*5), b = 3 + Math.floor(Math.random()*5);
+  PARENT_ANS = a * b;
+  openSheet(`<div class="big">🔒</div><h3>家长小门禁</h3>
+    <p>防止小朋友误改，请先算一算：<br><b style="color:#E8466F;font-size:18px">${a} × ${b} = ?</b></p>
+    <input class="ipt" id="pAns" type="number" inputmode="numeric" placeholder="答案" style="text-align:center;margin-top:12px">
+    <div class="resbtns">
+      <button class="btn-ghost" data-act="sheet-close">取消</button>
+      <button class="btn-solid" data-act="parent-ok">进入设置</button>
+    </div>`);
+  setTimeout(()=>{ const el = $('#pAns'); if(el) el.focus(); }, 220);
+}
+function giftRow(g){
+  return `<div class="setrow">
+    <input type="checkbox" class="chk" data-g="${g.id}" ${g.on !== false ? 'checked' : ''} title="上架 / 下架">
+    <input class="ipt e-ipt" data-g="${g.id}" data-f="emoji" value="${esc(g.emoji || '🎁')}" maxlength="2">
+    <input class="ipt n-ipt" data-g="${g.id}" data-f="name" value="${esc(g.name)}" maxlength="20">
+    <input class="ipt c-ipt" type="number" min="1" max="9999" data-g="${g.id}" data-f="cost" value="${g.cost}">
+    <button class="del" data-act="gift-del" data-id="${g.id}">✕</button>
+  </div>`;
+}
+function renderSetup(){
+  const on = S.gifts.filter(g => g.on !== false).length;
+  $('#view').innerHTML = `
+  <div style="height:8px"></div>
+  <div class="learn-top">
+    <button class="iconbtn" data-act="shop">‹</button>
+    <div class="lt"><b>奖品设置</b><span>家长专属 · 存在本机，不影响别人</span></div>
+    <button class="iconbtn" data-act="gift-save" title="保存">💾</button>
+  </div>
+
+  <div class="card" style="padding:14px;font-size:12px;line-height:1.85;color:#7C645B;font-weight:600">
+    同一积分的奖品可以放好几个（比如 100 分既能换故事、也能换冰淇淋），勾上「方格」的才会出现在小朋友的商店里，孩子可以自己挑一个。
+  </div>
+
+  <div class="sec-title"><h3>已有奖品</h3><span class="more">${on} 个上架 / 共 ${S.gifts.length} 个</span></div>
+  <div id="giftList">${S.gifts.map(giftRow).join('')}</div>
+
+  <div class="card" style="margin-top:12px">
+    <b style="font-size:14px">＋ 添加一个奖品</b>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <input class="ipt" id="newEmoji" style="width:62px;text-align:center;font-size:17px" value="🎁" maxlength="2">
+      <input class="ipt" id="newName" placeholder="奖品名称，如：看动画 20 分钟" maxlength="20">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <input class="ipt" id="newCost" type="number" min="1" max="9999" value="100" placeholder="需要多少积分">
+      <button class="btn-solid" style="flex:none;padding:0 18px" data-act="gift-add">添加</button>
+    </div>
+    <div class="emojis">
+      ${['🎁','🐷','🍦','📺','📖','🛝','🎬','🚗','🧸','🍬','⚽','🎨','🐰','⭐','🍪','🎠'].map(e=>`<button class="echip" data-act="pick-emoji" data-e="${e}">${e}</button>`).join('')}
+    </div>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:14px">
+    <button class="btn-ghost" data-act="gift-reset">恢复默认</button>
+    <button class="btn-solid" data-act="gift-save">保存并返回</button>
+  </div>
+  <div style="height:12px"></div>`;
+}
+function collectGifts(){
+  $$('#giftList .setrow').forEach(row => {
+    const id = row.querySelector('.chk').dataset.g;
+    const g = S.gifts.find(x => x.id === id); if(!g) return;
+    const em = row.querySelector('[data-f="emoji"]').value.trim();
+    const nm = row.querySelector('[data-f="name"]').value.trim();
+    const cs = parseInt(row.querySelector('[data-f="cost"]').value || '0', 10);
+    if(em) g.emoji = em;
+    if(nm) g.name = nm;
+    if(cs > 0) g.cost = Math.min(9999, cs);
+    g.on = row.querySelector('.chk').checked;
+  });
+  save();
+}
+
 /* ================= 我的 ================= */
 function renderMe(){
-  const doneDays = PLAN.filter(p => isDone(p.day)).length;
+  const doneCourses = COURSES.filter(c => isDone(c.id));
   const totalRec = S.recCount || 0;
   const avgAll = (()=>{
     let sum = 0, n = 0;
     Object.values(S.days).forEach(r => Object.values(r.scores||{}).forEach(v => { sum += v; n++; }));
     return n ? Math.round(sum/n) : 0;
   })();
-  const dayRows = PLAN.filter(p => isDone(p.day)).reverse().map(p => {
-    const r = S.days[p.day];
-    const avg = Math.round(Object.values(r.scores).reduce((a,b)=>a+b,0) / 5);
-    const st = Object.values(r.scores).reduce((a,v)=>a+starsOf(v),0);
-    return `<div class="li"><div class="ic">${p.emoji}</div>
-      <div class="txt"><b>第 ${p.day} 天 · ${p.title}</b><span>${r.date} 打卡</span></div>
+  const rows = doneCourses.slice().reverse().map(c => {
+    const r = S.days[c.id];
+    const vals = Object.values(r.scores || {});
+    const avg = vals.length ? Math.round(vals.reduce((a,b)=>a+b,0) / vals.length) : 0;
+    return `<div class="li"><div class="ic">${c.emoji}</div>
+      <div class="txt"><b>${courseNo(c.id)}. ${c.title}</b><span>${r.date || ''} 打卡</span></div>
       <div class="val">${avg} 分</div></div>`;
   }).join('');
 
+  const av = S.profile.avatar;
   $('#view').innerHTML = `
   <div style="height:8px"></div>
-  <div class="tiles" style="margin-top:0">
-    <div class="tile"><em>${doneDays}</em><span>已打卡天数</span></div>
+  <div class="card" style="display:flex;align-items:center;gap:14px">
+    <button class="big-avatar" data-act="profile">${av ? `<img src="${av}" alt="">` : '🐷'}</button>
+    <div style="flex:1;min-width:0">
+      <b style="font-size:17px">${esc(S.profile.name || '小跟读家')}</b>
+      <p style="margin:4px 0 8px;font-size:12px;color:var(--muted);font-weight:700">点头像可以上传照片，点这里可以改名字</p>
+      <button class="btn-ghost" style="padding:9px 16px;font-size:13px" data-act="profile">编辑资料</button>
+    </div>
+  </div>
+
+  <div class="tiles" style="margin-top:12px">
+    <div class="tile"><em>${doneCourses.length}</em><span>已打卡课程</span></div>
     <div class="tile"><em>${S.streak}</em><span>连续天数 🔥</span></div>
     <div class="tile"><em>${avgAll||'-'}</em><span>平均分</span></div>
   </div>
@@ -1195,8 +1288,8 @@ function renderMe(){
     <div class="tile"><em>${S.bestStreak||S.streak}</em><span>最长连续</span></div>
   </div>
 
-  <div class="sec-title"><h3>我的打卡记录</h3><span class="more">共 ${doneDays} 天</span></div>
-  <div class="list">${dayRows || '<div class="empty">还没有打卡记录，今天就开始吧 🎤</div>'}</div>
+  <div class="sec-title"><h3>我的打卡记录</h3><span class="more">共 ${doneCourses.length} 课</span></div>
+  <div class="list">${rows || '<div class="empty">还没有打卡记录，去挑一课开始吧 🎤</div>'}</div>
 
   <div class="sec-title"><h3>积分明细</h3></div>
   <div class="list">
@@ -1209,18 +1302,72 @@ function renderMe(){
     }).join('') : '<div class="empty">暂无记录</div>'}
   </div>
 
+  <div class="sec-title"><h3>家长专区</h3></div>
+  <div class="list">
+    <div class="li" data-act="setup" style="cursor:pointer">
+      <div class="ic">🎁</div>
+      <div class="txt"><b>奖品设置</b><span>自定义奖品、积分档位、哪些上架</span></div>
+      <div class="val" style="color:var(--muted)">›</div>
+    </div>
+    <div class="li" data-act="profile" style="cursor:pointer">
+      <div class="ic">🧒</div>
+      <div class="txt"><b>头像与名字</b><span>上传照片、改小朋友的名字</span></div>
+      <div class="val" style="color:var(--muted)">›</div>
+    </div>
+  </div>
+
   <div class="sec-title"><h3>关于这个页面</h3></div>
   <div class="card about">
-    <b>跟读内容：</b>来自口语星球《小猪佩奇》跟读课程（Peppa Pig，共 45 集），本页取用前 5 集的图片与原声，编成 7 天打卡计划。<br>
+    <b>跟读内容：</b>来自口语星球《小猪佩奇》跟读课程（Peppa Pig，共 45 集），本页取用其中 8 集的图片与原声，编成 10 课（含大复习和毕业小舞台），想读哪课点哪课，不用按顺序。<br>
     <b>怎么打分：</b>允许麦克风后会同时听你的发音，从「发音准确 / 声音响亮 / 完整读完」三方面给分；设备不支持语音识别时，按「响亮 + 完整 + 流利」综合评估。<br>
     <b>可以重录：</b>同一句想读几遍都可以，只保留最好成绩。<br>
-    <b>数据保存：</b>积分和打卡记录只存在这台设备的浏览器里，不会上传。
+    <b>数据保存：</b>积分、打卡、头像和奖品设置只存在这台设备的浏览器里，不会上传。
   </div>
   <div class="card" style="margin-top:12px;display:flex;gap:10px">
     <button class="btn-ghost" data-act="reset" style="flex:1">重置所有数据</button>
     <button class="btn-solid" data-act="learn" style="flex:1">继续跟读 🎤</button>
   </div>
   <div style="height:10px"></div>`;
+}
+
+/* ================= 资料弹层 ================= */
+function openProfile(){
+  const av = S.profile.avatar;
+  openSheet(`
+    <div class="big">🐷</div>
+    <h3>我的资料</h3>
+    <p>点下面的圆角头像可以上传照片</p>
+    <div style="display:flex;justify-content:center;margin:14px 0 12px">
+      <button class="big-avatar" data-act="pick-avatar">${av ? `<img src="${av}" alt="">` : '🐷'}</button>
+    </div>
+    <input type="file" id="avFile" accept="image/*" style="display:none">
+    <input class="ipt" id="nameIpt" maxlength="12" value="${esc(S.profile.name || '')}" placeholder="小朋友的名字">
+    <div class="resbtns">
+      <button class="btn-ghost" data-act="sheet-close">取消</button>
+      <button class="btn-solid" data-act="profile-save">保存</button>
+    </div>`);
+}
+function readAvatar(file){
+  const fr = new FileReader();
+  fr.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const size = 200, cv = document.createElement('canvas');
+      cv.width = size; cv.height = size;
+      const g = cv.getContext('2d');
+      const s = Math.min(img.width, img.height);
+      g.drawImage(img, (img.width - s)/2, (img.height - s)/2, s, s, 0, 0, size, size);
+      S.profile.avatar = cv.toDataURL('image/jpeg', 0.84);
+      save();
+      const prev = $('.sheet .big-avatar');
+      if(prev) prev.innerHTML = `<img src="${S.profile.avatar}" alt="">`;
+      renderTop();
+      toast('头像换好啦');
+    };
+    img.onerror = ()=> toast('这张图片打不开，换一张试试');
+    img.src = fr.result;
+  };
+  fr.readAsDataURL(file);
 }
 
 /* ================= 弹层 ================= */
@@ -1235,6 +1382,7 @@ function render(){
   renderTop(); renderTab();
   if(route.name === 'learn') renderLearn();
   else if(route.name === 'shop') renderShop();
+  else if(route.name === 'setup') renderSetup();
   else if(route.name === 'me') renderMe();
   else renderHome();
 }
@@ -1245,11 +1393,12 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if(!el) return;
   const act = el.dataset.act;
-  if(act === 'nav'){ sfx.tap(); const k = el.dataset.k; if(k === 'learn'){ go('learn', curDay()); } else { go(k); } }
-  else if(act === 'learn'){ sfx.tap(); go('learn', route.day || curDay()); }
+  if(act === 'nav'){ sfx.tap(); const k = el.dataset.k; if(k === 'learn'){ go('learn', curCourse()); } else { go(k); } }
+  else if(act === 'course'){ sfx.tap(); go('learn', parseInt(el.dataset.day,10)); }
+  else if(act === 'learn'){ sfx.tap(); go('learn', route.day || curCourse()); }
+  else if(act === 'course-next'){ sfx.tap(); go('learn', nextUndone(route.day || curCourse())); }
   else if(act === 'shop'){ sfx.tap(); go('shop'); }
   else if(act === 'back'){ sfx.tap(); go('home'); }
-  else if(act === 'steps'){ sfx.tap(); go('home'); }
   else if(act === 'listen'){ listenRef(); }
   else if(act === 'rec'){ if(R.running){ stopRec(); } else { startRec(); } }
   else if(act === 'mine'){
@@ -1260,10 +1409,11 @@ document.addEventListener('click', e => {
   else if(act === 'again'){ sfx.tap(); $('#result').classList.remove('show'); startRec(); }
   else if(act === 'next'){
     sfx.tap();
+    const p = courseOf(L.day), n = p.items.length;
     const r = dayRec(L.day);
-    const pass = [0,1,2,3,4].map(i => (r.scores[i]||0) >= PASS);
+    const pass = Array.from({length:n}).map((_,i) => (r.scores[i]||0) >= PASS);
     let next = -1;
-    for(let k=1;k<=5;k++){ const i = (L.idx + k) % 5; if(!pass[i]){ next = i; break; } }
+    for(let k=1;k<=n;k++){ const i = (L.idx + k) % n; if(!pass[i]){ next = i; break; } }
     if(next < 0){ doCheckin(); return; }
     L.idx = next; R.blobUrl = ''; paintLearn();
   }
@@ -1272,13 +1422,62 @@ document.addEventListener('click', e => {
     $('#celebrate').classList.remove('show'); $('#celebrate').innerHTML = '';
     R.blobUrl = ''; go('home');
   }
-  else if(act === 'redeem'){ sfx.tap(); redeem(el.dataset.id, el); }
+  else if(act === 'redeem'){ sfx.tap(); redeem(el.dataset.id); }
   else if(act === 'sheet-close'){ closeSheet(); render(); }
+
+  /* 资料 */
+  else if(act === 'profile'){ sfx.tap(); openProfile(); }
+  else if(act === 'pick-avatar'){ const f = $('#avFile'); if(f) f.click(); }
+  else if(act === 'profile-save'){
+    const v = ($('#nameIpt') && $('#nameIpt').value || '').trim();
+    S.profile.name = v || '小跟读家';
+    save(); closeSheet(); render(); toast('保存好啦');
+  }
+
+  /* 奖品设置 */
+  else if(act === 'setup'){ sfx.tap(); askParent(); }
+  else if(act === 'parent-ok'){
+    const v = parseInt(($('#pAns') && $('#pAns').value) || '0', 10);
+    if(v === PARENT_ANS){ closeSheet(); go('setup'); }
+    else { toast('答案不对，再试一次吧'); }
+  }
+  else if(act === 'gift-save'){
+    if(route.name === 'setup') collectGifts();
+    save(); go('shop'); toast('奖品已经保存');
+  }
+  else if(act === 'gift-add'){
+    if(route.name === 'setup') collectGifts();
+    const nm = ($('#newName').value || '').trim();
+    const cost = parseInt(($('#newCost').value || '0'), 10);
+    const em = ($('#newEmoji').value || '🎁').trim() || '🎁';
+    if(!nm){ toast('先写个奖品名字'); return; }
+    if(!(cost > 0)){ toast('积分数要大于 0'); return; }
+    S.gifts.push({ id:'g' + Date.now(), emoji: em, name: nm, desc:'', cost: Math.min(9999, cost), on:true });
+    save(); render(); toast('添加成功');
+  }
+  else if(act === 'gift-del'){
+    if(route.name === 'setup') collectGifts();
+    S.gifts = S.gifts.filter(g => g.id !== el.dataset.id);
+    save(); render();
+  }
+  else if(act === 'gift-reset'){
+    openSheet(`<div class="big">↩️</div><h3>恢复默认奖品？</h3>
+      <p>现在设置的奖品会被 8 个默认奖品替换</p>
+      <div class="resbtns">
+        <button class="btn-ghost" data-act="sheet-close">再想想</button>
+        <button class="btn-solid" data-act="gift-reset-yes">确定恢复</button>
+      </div>`);
+  }
+  else if(act === 'gift-reset-yes'){
+    S.gifts = DEF_GIFTS.map(g => Object.assign({}, g));
+    save(); closeSheet(); render(); toast('已恢复默认奖品');
+  }
+  else if(act === 'pick-emoji'){ const i = $('#newEmoji'); if(i) i.value = el.dataset.e; }
   else if(act === 'mic-retry'){ closeSheet(); startRec(); }
   else if(act === 'demo-go'){ closeSheet(); runDemo(); }
   else if(act === 'reset'){
     openSheet(`<div class="big">🧹</div><h3>要清空所有记录吗？</h3>
-      <p>积分、打卡和兑换券都会消失，<br>小朋友要重新开始哦</p>
+      <p>积分、打卡、头像和兑换券都会消失，<br>小朋友要重新开始哦</p>
       <div class="resbtns">
         <button class="btn-ghost" data-act="sheet-close">再想想</button>
         <button class="btn-solid" data-act="reset-yes">确定清空</button>
@@ -1288,8 +1487,14 @@ document.addEventListener('click', e => {
     localStorage.removeItem(KEY); S = loadState(); save();
     closeSheet(); toast('已经重新开始啦'); go('home');
   }
-  else if(act === 'noop'){ toast('今天已经打卡完成，明天再来玩吧 🙂'); }
 }, false);
+
+document.addEventListener('change', e => {
+  if(e.target.id === 'avFile'){
+    const f = e.target.files && e.target.files[0];
+    if(f) readAvatar(f);
+  }
+});
 
 document.addEventListener('visibilitychange', ()=>{ if(document.hidden && R.running) stopRec(); });
 
@@ -1297,12 +1502,7 @@ document.addEventListener('visibilitychange', ()=>{ if(document.hidden && R.runn
 route = parseHash();
 if(!location.hash) location.hash = '#/home';
 render();
-// 记录参考时长，用于「完整度」评分
 $('#player').addEventListener('loadedmetadata', ()=>{ if(isFinite($('#player').duration)) L.refDur = $('#player').duration; });
 </script>
 </body>
 </html>
-
-
-
-
